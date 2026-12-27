@@ -58,7 +58,7 @@ export const getDeedsForAccountQueryFn =
         query getAccounts($address: String!) {
           account(id: $address) {
             id
-            deeds(first: 500) {
+            deeds(first: 500, where: { value_gt: 0 }, orderBy: value, orderDirection: desc) {
               id
               value
               name {
